@@ -140,12 +140,3 @@ This is fairer than a fixed window — no burst at the top of every minute.
 | Async httpx for forwarding | Non-blocking — proxy doesn't stall while waiting for backend |
 
 ---
-
-## Interview explanation (30 seconds)
-
-"Every request hits the proxy first. The proxy identifies the client by
-their API key or IP, then queries SQLite to count how many requests they've
-made in the last 60 seconds. If they're under 10, we forward the request
-to the backend and log it. If they're over, we return a 429 with a
-Retry-After header. I used a sliding window instead of a fixed window
-so clients can't burst 10 requests at 10:00:59 and another 10 at 10:01:00."

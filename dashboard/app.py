@@ -1,7 +1,6 @@
 # dashboard/app.py
 #
 # Rate Limiter Dashboard
-# -----------------------
 # Shows in real time:
 # - How many requests were allowed vs blocked
 # - Which clients are being throttled
@@ -29,13 +28,13 @@ st.set_page_config(
 
 st.markdown('<meta http-equiv="refresh" content="5">', unsafe_allow_html=True)
 
-# ── Header ────────────────────────────────────────────────────────────────────
+#  Header 
 
 st.title("🛡️ Rate Limiter Dashboard")
 st.caption(f"Updated: {datetime.now().strftime('%H:%M:%S')}  •  Limit: 10 requests / 60 seconds per client  •  Auto-refreshes every 5s")
 st.divider()
 
-# ── Fetch data ────────────────────────────────────────────────────────────────
+# Fetch data
 
 def fetch_stats():
     try:
@@ -56,8 +55,7 @@ total_blocked = stats.get("total_blocked", 0)
 total         = total_allowed + total_blocked
 block_rate    = round(total_blocked / total * 100, 1) if total > 0 else 0
 
-# ── Top metrics ───────────────────────────────────────────────────────────────
-
+#  Top metrics 
 col1, col2, col3, col4 = st.columns(4)
 
 col1.metric("Total Requests",  f"{total:,}")
@@ -69,7 +67,7 @@ col4.metric("Block Rate",      f"{block_rate}%",
 
 st.divider()
 
-# ── Charts row ────────────────────────────────────────────────────────────────
+# Charts row 
 
 col_left, col_right = st.columns(2)
 
@@ -117,7 +115,7 @@ with col_right:
 
 st.divider()
 
-# ── Client tables ─────────────────────────────────────────────────────────────
+# Client tables 
 
 col_a, col_b = st.columns(2)
 
@@ -151,7 +149,7 @@ with col_b:
 
 st.divider()
 
-# ── Footer ────────────────────────────────────────────────────────────────────
+# Footer 
 
 col_f1, col_f2 = st.columns([1, 5])
 with col_f1:
